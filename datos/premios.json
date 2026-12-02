@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "nombre": "Notebook",
+        "descripcion": "Notebook gamer con tarjeta gráfica RTX 3050, 16 GB de RAM y SSD de 512 GB.",
+        "estado": "Disponible"
+    },
+    {
+        "id": 2,
+        "nombre": "Audifonos",
+        "descripcion": "Audífonos gamer inalámbricos con micrófono y sonido envolvente.",
+        "estado": "Disponible"
+    },
+    {
+        "id": 3,
+        "nombre": "Gift Card",
+        "descripcion": "Tarjeta de regalo por $50.000.",
+        "estado": "Disponible"
+    }
+]
