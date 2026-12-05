@@ -2,7 +2,7 @@
 
 Esta aplicación organiza el código siguiendo el patrón **MVC** y separa las
 responsabilidades en capas. La aplicación Laravel vive en la raíz del
-repositorio; la versión legacy del Certamen 1 quedó archivada en `legacy/`.
+repositorio.
 
 ## Capas
 
