@@ -14,7 +14,7 @@
     {
         "id": 3,
         "nombre": "Gift Card",
-        "descripcion": "Tarjeta de regalo por $50.000.",
+        "descripcion": "Tarjeta de regalo por $50.000. Se puede usar en cualquier comercio.",
         "estado": "Disponible"
     }
 ]

@@ -1,0 +1,12 @@
+# Si el servidor web apunta a la raíz del repositorio, redirige a public/.
+# Lo recomendado es configurar el DocumentRoot en public/.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
