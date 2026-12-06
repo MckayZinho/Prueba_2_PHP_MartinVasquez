@@ -66,7 +66,7 @@ class SolicitudService
             throw new ReglaNegocioException('Número inválido.');
         }
 
-        $seleccionados = $this->numerosSeleccionados($solicitud);
+        $seleccionados = $this->numerosSeleccionados($solicitud); 
         $indice = array_search($numero, $seleccionados, true);
 
         if ($indice !== false) {
