@@ -15,7 +15,7 @@ class AuthController extends Controller
         $usuario = (string) $request->input('usuario');
         $contrasena = (string) $request->input('contrasena');
 
-        // El administrador fijo del Certamen 1 funciona incluso sin seed.
+
         $user = $auth->adminFijo(trim($usuario), $contrasena);
 
         if (!$user) {
@@ -37,7 +37,7 @@ class AuthController extends Controller
 
     public function logout(): JsonResponse
     {
-        // JWT es stateless; el cliente debe descartar el token.
+
         return response()->json(['mensaje' => 'Sesión cerrada correctamente.']);
     }
 }

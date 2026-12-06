@@ -74,7 +74,7 @@ class DatabaseSeeder extends Seeder
             ];
             if ($exists) { $exists->fill($data)->save(); continue; }
             $pass = $u['contrasena'] ?? $u['password'] ?? 'password123';
-            // If not already hashed, hash it
+
             if (!str_starts_with($pass, '$2y$') && !str_starts_with($pass, '$argon2')) {
                 $pass = Hash::make($pass);
             }

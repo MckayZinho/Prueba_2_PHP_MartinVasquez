@@ -2,10 +2,6 @@
 
 namespace App\Services;
 
-/**
- * Gestiona el captcha aritmético de la pantalla de login usando la sesión
- * de Laravel (nunca la sesión nativa de PHP).
- */
 class CaptchaService
 {
     public function asegurar(): void

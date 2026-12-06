@@ -80,12 +80,12 @@ class CompraWebTest extends TestCase
         $solicitud->refresh();
         $this->assertSame([5, 8], $solicitud->numeros);
 
-        // Volver a pulsar un número seleccionado lo quita.
+
         $this->post('/rifa/seleccionar', ['numero' => 5])->assertRedirect(route('comprador.rifa'));
         $solicitud->refresh();
         $this->assertSame([8], $solicitud->numeros);
 
-        // Se vuelve a agregar para poder guardar.
+
         $this->post('/rifa/seleccionar', ['numero' => 5]);
         $this->post('/rifa/guardar')
             ->assertRedirect(route('comprador.panel'))

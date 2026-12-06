@@ -42,7 +42,7 @@ class AuthController extends Controller
         $usuario = trim((string) $request->input('usuario'));
         $contrasena = (string) $request->input('contrasena');
 
-        // Administrador fijo por compatibilidad con el Certamen 1.
+
         if ($admin = $auth->adminFijo($usuario, $contrasena)) {
             Auth::login($admin);
             $request->session()->regenerate();

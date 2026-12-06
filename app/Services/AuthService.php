@@ -2,15 +2,11 @@
 
 namespace App\Services;
 
+use App\Models\Participante;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
-/**
- * Lógica de autenticación y registro de usuarios.
- *
- * Centraliza la búsqueda de usuarios y la validación de credenciales para
- * que los controladores web y API no dupliquen reglas.
- */
 class AuthService
 {
     public function porUsuario(string $usuario): ?User
@@ -28,9 +24,8 @@ class AuthService
         return $user !== null && Hash::check($contrasena, $user->password);
     }
 
-    /**
-     * Mantiene el administrador fijo de compatibilidad con el Certamen 1.
-     */
+
+
     public function adminFijo(string $usuario, string $contrasena): ?User
     {
         if ($usuario !== 'admin' || $contrasena !== '1234') {
@@ -58,14 +53,32 @@ class AuthService
 
     public function registrarComprador(array $datos): User
     {
-        return User::create([
-            'name' => $datos['nombre'],
-            'apellido' => $datos['apellido'],
-            'ciudad' => $datos['ciudad'],
-            'usuario' => $datos['usuario'],
-            'password' => Hash::make($datos['contrasena']),
-            'rol' => 'comprador',
-            'categoria' => 'posible comprador',
-        ]);
+        return DB::transaction(function () use ($datos) {
+            $user = User::create([
+                'name' => $datos['nombre'],
+                'apellido' => $datos['apellido'],
+                'ciudad' => $datos['ciudad'],
+                'usuario' => $datos['usuario'],
+                'password' => Hash::make($datos['contrasena']),
+                'rol' => 'comprador',
+                'categoria' => 'posible comprador',
+            ]);
+
+
+            Participante::firstOrCreate(
+                ['usuario' => $user->usuario, 'categoria' => 'posible comprador'],
+                [
+                    'user_id' => $user->id,
+                    'nombre' => $user->name,
+                    'apellido' => $user->apellido,
+                    'ciudad' => $user->ciudad,
+                    'usuario' => $user->usuario,
+                    'numero_rifa' => null,
+                    'categoria' => 'posible comprador',
+                ]
+            );
+
+            return $user;
+        });
     }
 }

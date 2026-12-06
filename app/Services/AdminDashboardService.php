@@ -7,9 +7,6 @@ use App\Models\Reserva;
 use App\Models\Solicitud;
 use App\Models\User;
 
-/**
- * Prepara los datos agregados que consume el panel de administración.
- */
 class AdminDashboardService
 {
     public function datos(): array

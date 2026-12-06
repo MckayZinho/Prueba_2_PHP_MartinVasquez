@@ -10,10 +10,6 @@ use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Reglas de negocio del proceso de compra de números de rifa:
- * creación de la solicitud, selección de números y aprobación/rechazo.
- */
 class SolicitudService
 {
     public const PRECIO_UNITARIO = 2000;
@@ -145,7 +141,7 @@ class SolicitudService
                 Reserva::create(['numero' => $numero, 'token' => 'solicitud_' . $id]);
             }
 
-            // Reutiliza un posible comprador existente antes de crear nuevos registros.
+
             $posible = Participante::where('usuario', $solicitud->usuario)
                 ->where('categoria', 'posible comprador')
                 ->first();

@@ -36,7 +36,7 @@ class SeleccionNumerosAjaxTest extends TestCase
 
         $this->assertSame([7], $solicitud->fresh()->numeros);
 
-        // Volver a pulsarlo lo quita y el estado se refleja al instante.
+
         $this->postJson('/rifa/seleccionar', ['numero' => 7])
             ->assertOk()
             ->assertJsonPath('seleccionados', []);

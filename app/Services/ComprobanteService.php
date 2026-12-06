@@ -7,12 +7,6 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RuntimeException;
 
-/**
- * Almacenamiento privado de comprobantes de pago.
- *
- * Los archivos no se exponen públicamente: se sirven mediante el
- * ComprobanteController, que valida permisos.
- */
 class ComprobanteService
 {
     public const DISK = 'comprobantes';

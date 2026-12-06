@@ -6,9 +6,6 @@ use App\Exceptions\ReglaNegocioException;
 use App\Models\Participante;
 use Illuminate\Database\Eloquent\Collection;
 
-/**
- * Búsqueda y mantenimiento de participantes, compartido por la web y la API.
- */
 class ParticipanteService
 {
     public function todos(): Collection

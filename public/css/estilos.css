@@ -94,7 +94,6 @@ img {
     color: var(--texto-suave);
 }
 
-
 .navbar {
     position: relative;
     z-index: 2;
@@ -152,7 +151,6 @@ img {
     color: var(--primario);
 }
 
-
 .btn {
     display: inline-flex;
     align-items: center;
@@ -197,7 +195,6 @@ img {
 .btn-ancho {
     width: 100%;
 }
-
 
 .tarjeta {
     padding: 25px;
@@ -246,7 +243,6 @@ img {
     color: var(--texto-suave);
 }
 
-
 .formulario {
     display: grid;
     gap: 18px;
@@ -293,7 +289,6 @@ img {
     font-size: 0.84rem;
 }
 
-
 .mensaje {
     margin-bottom: 18px;
     padding: 13px 16px;
@@ -312,7 +307,6 @@ img {
     background: #fff1f2;
     color: var(--error);
 }
-
 
 .tabla-contenedor {
     overflow-x: auto;
@@ -342,7 +336,6 @@ img {
 .tabla tr:last-child td {
     border-bottom: 0;
 }
-
 
 .panel-cabecera {
     padding: 38px 0 24px;
@@ -399,7 +392,6 @@ img {
     font-size: 0.91rem;
 }
 
-
 .footer {
     margin-top: 70px;
     padding: 28px 0;
@@ -408,7 +400,6 @@ img {
     font-size: 0.88rem;
     text-align: center;
 }
-
 
 @media (max-width: 760px) {
     .contenedor {
@@ -438,7 +429,4 @@ img {
         padding: 0;
     }
 }
-
-
-
 

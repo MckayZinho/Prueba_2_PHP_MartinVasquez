@@ -6,9 +6,8 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+
+
     public function up(): void
     {
         Schema::create('solicitudes', function (Blueprint $table) {
@@ -23,15 +22,14 @@ return new class extends Migration
             $table->unsignedInteger('total');
             $table->string('comprobante')->nullable();
             $table->json('numeros')->nullable();
-            $table->string('estado')->default('pendiente'); // pendiente|aprobada|rechazada
+            $table->string('estado')->default('pendiente');
             $table->timestamp('fecha_revision')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+
+
     public function down(): void
     {
         Schema::dropIfExists('solicitudes');
